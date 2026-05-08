@@ -1,6 +1,6 @@
 # Cloudflare Workers React Template
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Maftuuh1922/pawshome-meow-ai-cat-adoption)
 
 A production-ready full-stack template for Cloudflare Workers featuring a modern React frontend with shadcn/ui components, Tailwind CSS, TypeScript, and a robust backend powered by Hono and Durable Objects. Includes real-time chat functionality with users and chat boards as a demo implementation.
 
@@ -109,7 +109,7 @@ Or via Wrangler directly:
 wrangler deploy
 ```
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Maftuuh1922/pawshome-meow-ai-cat-adoption)
 
 **Note**: Ensure your `wrangler.jsonc` is configured with your account ID. Durable Objects use SQLite migrations automatically.
 
