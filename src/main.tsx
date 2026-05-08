@@ -16,6 +16,9 @@ import { CatalogPage } from '@/pages/CatalogPage'
 import { MatcherPage } from '@/pages/MatcherPage'
 import { RescueTrackerPage } from '@/pages/RescueTrackerPage'
 import { CatProfilePage } from '@/pages/CatProfilePage'
+import { CommunityPage } from '@/pages/CommunityPage'
+import { ApplyPage } from '@/pages/ApplyPage'
+import { DashboardPage } from '@/pages/DashboardPage'
 import { RootLayout } from '@/components/layout/RootLayout'
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
@@ -51,6 +54,42 @@ const router = createBrowserRouter([
     element: (
       <RootLayout>
         <RescueTrackerPage />
+      </RootLayout>
+    ),
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/community",
+    element: (
+      <RootLayout>
+        <CommunityPage />
+      </RootLayout>
+    ),
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/apply/:catId",
+    element: (
+      <RootLayout>
+        <ApplyPage />
+      </RootLayout>
+    ),
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/dashboard",
+    element: (
+      <RootLayout>
+        <DashboardPage />
+      </RootLayout>
+    ),
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/profile",
+    element: (
+      <RootLayout>
+        <DashboardPage />
       </RootLayout>
     ),
     errorElement: <RouteErrorBoundary />,

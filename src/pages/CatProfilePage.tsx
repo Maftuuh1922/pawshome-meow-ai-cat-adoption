@@ -1,14 +1,23 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { MOCK_CATS } from '@shared/mock-data';
 import { PlayfulButton } from '@/components/ui/PlayfulButton';
 import { PlayfulCard } from '@/components/ui/PlayfulCard';
 import { Badge } from '@/components/ui/badge';
-import { Heart, ChevronLeft, ShieldCheck, Zap, Info, Calendar } from 'lucide-react';
+import { Heart, ChevronLeft, ShieldCheck, Zap, Info, Calendar, Activity } from 'lucide-react';
+import { api } from '@/lib/api-client';
+import { HealthRecord } from '@shared/types';
+import { toast } from 'sonner';
 export function CatProfilePage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const cat = MOCK_CATS.find(c => c.id === id);
+  const [healthRecords, setHealthRecords] = useState<HealthRecord[]>([]);
+  useEffect(() => {
+    if (id) {
+      api<HealthRecord[]>(`/api/health-records/${id}`).then(setHealthRecords).catch(() => {});
+    }
+  }, [id]);
   if (!cat) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-8">
@@ -25,13 +34,11 @@ export function CatProfilePage() {
           <ChevronLeft className="w-6 h-6" /> Back to Gallery
         </Link>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-          {/* Left: Image / Visual */}
           <div className="lg:col-span-5 space-y-8">
-            <div 
+            <div
               className="aspect-square rounded-[3rem] border-8 border-navy shadow-hard-xl flex items-center justify-center relative overflow-hidden group"
               style={{ backgroundColor: cat.imageColor }}
             >
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors" />
               <span className="text-[12rem] transform group-hover:scale-110 transition-transform duration-500">🐱</span>
               <div className="absolute top-8 right-8">
                 <PlayfulButton variant="navy" className="rounded-full w-16 h-16 flex items-center justify-center p-0">
@@ -52,7 +59,6 @@ export function CatProfilePage() {
               </PlayfulCard>
             </div>
           </div>
-          {/* Right: Details */}
           <div className="lg:col-span-7 space-y-10">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-4">
@@ -70,38 +76,48 @@ export function CatProfilePage() {
                  <Info className="w-6 h-6 text-coral" /> The Story
                </h3>
                <p className="text-2xl font-bold text-navy/70 leading-relaxed max-w-2xl">
-                 {cat.description} {cat.name} is looking for a home filled with love and treats. 
-                 Could you be the one to give it to them?
+                 {cat.description} {cat.name} is looking for a home filled with love and treats.
                </p>
             </div>
             <div className="space-y-6">
                <h3 className="text-2xl font-black text-navy flex items-center gap-2">
-                 <Zap className="w-6 h-6 text-yellow" /> Traits
+                 <Activity className="w-6 h-6 text-mint" /> Health History
                </h3>
-               <div className="flex flex-wrap gap-4">
-                 {cat.personality.map(p => (
-                   <span key={p} className="text-xl font-black text-navy bg-white border-4 border-navy px-6 py-2 rounded-2xl shadow-hard">
-                     {p}
-                   </span>
-                 ))}
-                 <span className="text-xl font-black text-navy bg-white border-4 border-navy px-6 py-2 rounded-2xl shadow-hard">
-                   Litter Trained
-                 </span>
-               </div>
+               {healthRecords.length > 0 ? (
+                 <div className="space-y-4">
+                   {healthRecords.map(record => (
+                     <div key={record.id} className="bg-white border-4 border-navy p-4 rounded-2xl flex items-center gap-4">
+                       <Calendar className="w-6 h-6 text-navy" />
+                       <div>
+                         <p className="font-black text-navy">{record.type}</p>
+                         <p className="font-bold text-navy/50">{record.date}</p>
+                       </div>
+                     </div>
+                   ))}
+                 </div>
+               ) : (
+                 <p className="text-xl font-bold text-navy/40 bg-white border-4 border-navy border-dotted p-6 rounded-2xl">
+                   Records coming soon from the shelter!
+                 </p>
+               )}
             </div>
             <div className="pt-8 flex flex-col sm:flex-row gap-6">
-              <PlayfulButton variant="yellow" size="xl" className="flex-1">
+              <PlayfulButton 
+                variant="yellow" 
+                size="xl" 
+                className="flex-1" 
+                onClick={() => navigate(`/apply/${cat.id}`)}
+              >
                 Apply to Adopt
               </PlayfulButton>
-              <PlayfulButton variant="mint" size="xl" className="flex-1">
+              <PlayfulButton 
+                variant="mint" 
+                size="xl" 
+                className="flex-1"
+                onClick={() => toast.info("Sponsorship feature coming soon! 🐾")}
+              >
                 Sponsor {cat.name.split(' ')[0]}
               </PlayfulButton>
-            </div>
-            <div className="p-6 bg-navy/5 rounded-3xl border-4 border-navy border-dotted flex items-center gap-4">
-               <Calendar className="w-10 h-10 text-navy" />
-               <p className="font-bold text-navy/60">
-                 Rescued by <span className="text-navy font-black">Sunny Whiskers</span> 12 days ago.
-               </p>
             </div>
           </div>
         </div>
