@@ -13,6 +13,9 @@ import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
 import { CatalogPage } from '@/pages/CatalogPage'
+import { MatcherPage } from '@/pages/MatcherPage'
+import { RescueTrackerPage } from '@/pages/RescueTrackerPage'
+import { CatProfilePage } from '@/pages/CatProfilePage'
 import { RootLayout } from '@/components/layout/RootLayout'
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
@@ -30,6 +33,33 @@ const router = createBrowserRouter([
     element: (
       <RootLayout>
         <CatalogPage />
+      </RootLayout>
+    ),
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/matcher",
+    element: (
+      <RootLayout>
+        <MatcherPage />
+      </RootLayout>
+    ),
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/rescue",
+    element: (
+      <RootLayout>
+        <RescueTrackerPage />
+      </RootLayout>
+    ),
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/cat/:id",
+    element: (
+      <RootLayout>
+        <CatProfilePage />
       </RootLayout>
     ),
     errorElement: <RouteErrorBoundary />,
